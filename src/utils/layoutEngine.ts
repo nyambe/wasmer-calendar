@@ -116,15 +116,16 @@ export function calculatePositions(events: CalendarEvent[]): PositionedEvent[] {
 
   for (const group of groups) {
     const { events: columnedEvents, numColumns } = assignColumns(group);
-    const columnWidth = CONTAINER_WIDTH / numColumns;
+    // const columnWidth = CONTAINER_WIDTH / numColumns; // not used anymore
+    const percentageWidth = 100 / numColumns;
 
     for (const event of columnedEvents) {
       positionedEvents.push({
         start: event.start,
         end: event.end,
         top: event.start,
-        left: event.column! * columnWidth,
-        width: columnWidth,
+        left: event.column! * percentageWidth,
+        width: percentageWidth,
         height: event.end - event.start,
         originalIndex: event.originalIndex
       });

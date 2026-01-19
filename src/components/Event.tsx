@@ -13,8 +13,8 @@ export default function Event({ event }: EventProps) {
   const style: CSSProperties = {
     position: 'absolute',
     top: `${event.top}px`,
-    left: `${event.left}px`,
-    width: `${event.width}px`,
+    left: `${event.left}%`,
+    width: `${event.width}%`,
     height: `${event.height}px`,
     boxSizing: 'border-box'
   };
